@@ -14,7 +14,7 @@ The primary test invokes every operation in every cataloged spec through the rea
 
 For operations marked `deprecated: true`, it also verifies a deprecation warning on stderr; the request is still sent.
 
-The black-box oracle does not share request-building code with the CLI. `bun run conformance:all` checks all 850 operations across 8 pinned snapshots through the actual CLI using lossless `--body-json` input.
+The black-box oracle does not share request-building code with the CLI. `bun run conformance:all` checks all 730 operations across 7 pinned snapshots through the actual CLI using lossless `--body-json` input.
 
 Supporting unit tests verify immutable spec hashes, valid sampling, serialization, naming, invocation generation, and the capture runner itself.
 
@@ -30,7 +30,6 @@ OpenAPI cannot describe database setup, generated IDs, cross-request bindings, c
 | 3.225.3 | 69 | 113 |
 | 4.10.0 | 70 | 114 |
 | 4.35.0 | 71 | 117 |
-| 4.83.0 | 74 | 120 |
 | 4.93.0 | 80 | 134 |
 
 Each source file is downloaded by immutable commit and verified against the SHA-256 in `catalog.json`. Tests are network-free after sync.
