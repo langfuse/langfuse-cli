@@ -23,8 +23,9 @@ bun run conformance:add-version -- v4.11.0
 
 The version-pinned black-box suite lives in [`conformance/`](conformance/README.md).
 It invokes every operation through the real CLI across historical Langfuse
-specs. Active operations make one minimally valid mocked API call; operations
-marked `deprecated: true` must fail before any network request.
+specs. Every operation makes one minimally valid mocked API call; operations
+marked `deprecated: true` also print a deprecation warning on stderr, since
+deprecated endpoints are usually still served.
 
 ```sh
 bun test

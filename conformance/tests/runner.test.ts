@@ -79,13 +79,22 @@ process.exit(response.ok ? 0 : 1);
     expect(results[0].passed).toBe(true);
   });
 
-  test("expects deprecated operations to fail before making a request", async () => {
+  test("expects deprecated operations to warn and still make the request", async () => {
     directory = await mkdtemp(join(tmpdir(), "langfuse-cli-deprecated-"));
     const script = resolve(directory, "fake-cli.ts");
     await Bun.write(
       script,
-      `console.error("Cannot call deprecated API operation");
-process.exit(2);
+      `console.error('Warning: "legacy-widgets get" is deprecated in API fixture.');
+const args = process.argv.slice(2);
+const value = (flag) => args[args.indexOf(flag) + 1];
+const api = args.indexOf("api");
+const id = args[api + 3];
+const response = await fetch(
+  \`\${value("--host")}/widgets/\${encodeURIComponent(id)}?limit=\${value("--limit")}\`,
+  { headers: { "user-agent": ${JSON.stringify(`langfuse-cli/${packageJson.version}`)} } },
+);
+console.log(JSON.stringify({ status: response.status, body: await response.json() }));
+process.exit(response.ok ? 0 : 1);
 `,
     );
     const entry = {
