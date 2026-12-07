@@ -115,7 +115,7 @@ export async function runConformance(options: RunOptions): Promise<CaseResult[]>
           failures.push(...requestDiff(vector.expectedRequest, captured[0]));
         }
       }
-      if (!operation?.deprecated && execution.exitCode === 0) {
+      if (operation && execution.exitCode === 0) {
         const output = parseJson(execution.stdout);
         if (output?.status !== vector.response.status) {
           failures.push(

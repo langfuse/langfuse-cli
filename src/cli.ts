@@ -518,7 +518,7 @@ ${operation.summary ?? operation.operationId}
 ${operation.description ? `\n${operation.description}\n` : ""}
 ${
   operation.deprecated
-    ? `\nDEPRECATED\nThis operation is discoverable but cannot be called by this CLI.${explicitDeprecationNote(operation) ? ` ${explicitDeprecationNote(operation)}` : ""}\n`
+    ? `\nDEPRECATED\nCalls still work but print a warning on stderr.${explicitDeprecationNote(operation) ? ` ${explicitDeprecationNote(operation)}` : ""}\n`
     : ""
 }${bodyFieldsSection(operation)}
 Options:
