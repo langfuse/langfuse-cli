@@ -372,22 +372,22 @@ function explicitDeprecationNote(operation: ApiOperation): string | undefined {
   }
   return description
     .split(/\n\s*\n/, 1)[0]
-    .replace(/^\*\*Deprecated\.\*\*\s*/i, "")
-    .replace(/^Deprecated\.?\s*/i, "")
+    .replace(/^\*\*Deprecated[.:]\*\*\s*/i, "")
+    .replace(/^Deprecated[.:]?\s*/i, "")
     .replace(/\s*\n\s*/g, " ")
     .trim();
 }
 
-export function assertOperationCallable(
+/** Deprecated operations are usually still served, so warn on stderr and let the call proceed. */
+export function deprecationWarning(
   operation: ApiOperation,
   apiVersion: string,
-): void {
-  if (!operation.deprecated) return;
+): string | undefined {
+  if (!operation.deprecated) return undefined;
   const note = explicitDeprecationNote(operation);
-  throw new CliError(
-    `Cannot call deprecated API operation "${operation.command.resource} ${operation.command.action}" (${operation.method} ${operation.path}) in API ${apiVersion}.` +
-      (note ? ` ${note}` : " No replacement is declared in its OpenAPI description.") +
-      ` Use "langfuse api help ${operation.command.resource}" or "langfuse api schema --json" to find supported operations.`,
+  return (
+    `Warning: "${operation.command.resource} ${operation.command.action}" (${operation.method} ${operation.path}) is deprecated in API ${apiVersion}.` +
+    (note ? ` ${note}` : " No replacement is declared in its OpenAPI description.")
   );
 }
 
@@ -1232,7 +1232,8 @@ export async function runApi(
     printOperationHelp(operation, contract.apiVersion);
     return;
   }
-  assertOperationCallable(operation, contract.apiVersion);
+  const warning = deprecationWarning(operation, contract.apiVersion);
+  if (warning) process.stderr.write(`${warning}\n`);
   const pagination = extractPaginationFlags(args.slice(2));
   assertPaginationUsage(operation, pagination, config.curl);
   const input = await parseOperationInput(operation, pagination.tokens);

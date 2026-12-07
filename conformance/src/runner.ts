@@ -99,21 +99,13 @@ export async function runConformance(options: RunOptions): Promise<CaseResult[]>
       );
       if (!operation) {
         failures.push("manifest: operation not found");
-      } else if (operation.deprecated) {
-        if (execution.exitCode !== 2) {
-          failures.push(
-            `exit: expected deprecated-operation exit 2, got ${execution.exitCode}`,
-          );
-        }
-        if (captured.length !== 0) {
-          failures.push(
-            `server: expected no request for deprecated operation, got ${captured.length}`,
-          );
-        }
-        if (!execution.stderr.includes("Cannot call deprecated API operation")) {
-          failures.push("stderr: expected a helpful deprecated-operation error");
-        }
       } else {
+        if (
+          operation.deprecated &&
+          !execution.stderr.includes("is deprecated in API")
+        ) {
+          failures.push("stderr: expected a deprecation warning");
+        }
         if (execution.exitCode !== 0) {
           failures.push(`exit: expected zero, got ${execution.exitCode}`);
         }

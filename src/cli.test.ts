@@ -6,7 +6,7 @@ import { join, relative } from "node:path";
 import { parse } from "yaml";
 
 import {
-  assertOperationCallable,
+  deprecationWarning,
   assertPaginationUsage,
   callAllPages,
   extractPaginationFlags,
@@ -692,19 +692,17 @@ paths:
     ).toMatchObject({ body: { customModels: ["123"] } });
   });
 
-  test("rejects deprecated operations with replacement guidance", () => {
+  test("warns about deprecated operations with replacement guidance", () => {
     const operation: ApiOperation = {
       ...promptGet,
       deprecated: true,
       description: "**Deprecated.** Use `GET /api/public/v3/prompts` instead.",
     };
 
-    expect(() => assertOperationCallable(operation, "4.10.0")).toThrow(
-      'Cannot call deprecated API operation "prompts get"',
+    expect(deprecationWarning(operation, "4.10.0")).toBe(
+      'Warning: "prompts get" (GET /api/public/v2/prompts/{promptName}) is deprecated in API 4.10.0. Use `GET /api/public/v3/prompts` instead.',
     );
-    expect(() => assertOperationCallable(operation, "4.10.0")).toThrow(
-      "Use `GET /api/public/v3/prompts` instead.",
-    );
+    expect(deprecationWarning(promptGet, "4.10.0")).toBeUndefined();
 
     const schema = schemaOutput({
       schemaVersion: 1,

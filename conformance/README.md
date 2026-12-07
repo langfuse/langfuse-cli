@@ -12,9 +12,9 @@ The primary test invokes every operation in every cataloged spec through the rea
 - compares the received method, path, query, headers, authentication, and JSON body
 - compares the CLI's response status, body, and exit status
 
-For operations marked `deprecated: true`, it instead verifies exit code 2, a helpful error on stderr, and zero network requests.
+For operations marked `deprecated: true`, it also verifies a deprecation warning on stderr; the request is still sent.
 
-The black-box oracle does not share request-building code with the CLI. `bun run conformance:all` checks all 716 operations across 7 pinned snapshots through the actual CLI using lossless `--body-json` input, including pre-network rejection for deprecated operations.
+The black-box oracle does not share request-building code with the CLI. `bun run conformance:all` checks all 716 operations across 7 pinned snapshots through the actual CLI using lossless `--body-json` input.
 
 Supporting unit tests verify immutable spec hashes, valid sampling, serialization, naming, invocation generation, and the capture runner itself.
 
