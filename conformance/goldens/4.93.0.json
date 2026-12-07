@@ -509,6 +509,58 @@
     ]
   },
   {
+    "operationId": "organizationModels_delete",
+    "key": "DELETE /api/public/organizations/models/{id}",
+    "resource": "organizations",
+    "action": "delete-model",
+    "aliases": [
+      {
+        "resource": "organization-models",
+        "action": "delete-model",
+        "source": "tag"
+      }
+    ]
+  },
+  {
+    "operationId": "organizationModels_get",
+    "key": "GET /api/public/organizations/models/{id}",
+    "resource": "organizations",
+    "action": "get-model",
+    "aliases": [
+      {
+        "resource": "organization-models",
+        "action": "get-model",
+        "source": "tag"
+      }
+    ]
+  },
+  {
+    "operationId": "organizationModels_list",
+    "key": "GET /api/public/organizations/models",
+    "resource": "organizations",
+    "action": "list-models",
+    "aliases": [
+      {
+        "resource": "organization-models",
+        "action": "list-models",
+        "source": "tag"
+      }
+    ]
+  },
+  {
+    "operationId": "organizationModels_upsert",
+    "key": "PUT /api/public/organizations/models",
+    "resource": "organizations",
+    "action": "upsert",
+    "aliases": [
+      {
+        "resource": "organization-models",
+        "action": "upsert",
+        "source": "tag"
+      }
+    ]
+  },
+  {
     "operationId": "organizations_deleteOrganizationMembership",
     "key": "DELETE /api/public/organizations/memberships",
     "resource": "organizations",
@@ -658,15 +710,28 @@
   {
     "operationId": "prompts_list",
     "key": "GET /api/public/v2/prompts",
+    "resource": "prompts-v2",
+    "action": "list",
+    "deprecated": true
+  },
+  {
+    "operationId": "prompts_listV3",
+    "key": "GET /api/public/v3/prompts",
     "resource": "prompts",
     "action": "list",
     "aliases": [
       {
-        "resource": "prompts-v2",
+        "resource": "prompts-v3",
         "action": "list",
         "source": "version"
       }
     ]
+  },
+  {
+    "operationId": "scim_createGroup",
+    "key": "POST /api/public/scim/Groups",
+    "resource": "scim",
+    "action": "create-group"
   },
   {
     "operationId": "scim_createUser",
@@ -675,10 +740,22 @@
     "action": "create-user"
   },
   {
+    "operationId": "scim_deleteGroup",
+    "key": "DELETE /api/public/scim/Groups/{groupId}",
+    "resource": "scim",
+    "action": "delete-group"
+  },
+  {
     "operationId": "scim_deleteUser",
     "key": "DELETE /api/public/scim/Users/{userId}",
     "resource": "scim",
     "action": "delete-user"
+  },
+  {
+    "operationId": "scim_getGroup",
+    "key": "GET /api/public/scim/Groups/{groupId}",
+    "resource": "scim",
+    "action": "get-group"
   },
   {
     "operationId": "scim_getResourceTypes",
@@ -705,10 +782,40 @@
     "action": "get-user"
   },
   {
+    "operationId": "scim_listGroups",
+    "key": "GET /api/public/scim/Groups",
+    "resource": "scim",
+    "action": "list-groups"
+  },
+  {
     "operationId": "scim_listUsers",
     "key": "GET /api/public/scim/Users",
     "resource": "scim",
     "action": "list-users"
+  },
+  {
+    "operationId": "scim_patchGroup",
+    "key": "PATCH /api/public/scim/Groups/{groupId}",
+    "resource": "scim",
+    "action": "update-group"
+  },
+  {
+    "operationId": "scim_patchUser",
+    "key": "PATCH /api/public/scim/Users/{userId}",
+    "resource": "scim",
+    "action": "update-user"
+  },
+  {
+    "operationId": "scim_replaceGroup",
+    "key": "PUT /api/public/scim/Groups/{groupId}",
+    "resource": "scim",
+    "action": "replace-group"
+  },
+  {
+    "operationId": "scim_replaceUser",
+    "key": "PUT /api/public/scim/Users/{userId}",
+    "resource": "scim",
+    "action": "replace-user"
   },
   {
     "operationId": "scoreConfigs_create",
@@ -828,6 +935,19 @@
     ]
   },
   {
+    "operationId": "unstable_billableUnits_get",
+    "key": "GET /api/public/unstable/organizations/billable-units",
+    "resource": "unstable-organizations",
+    "action": "list-billable-units",
+    "aliases": [
+      {
+        "resource": "unstable-billable-units",
+        "action": "list-billable-units",
+        "source": "tag"
+      }
+    ]
+  },
+  {
     "operationId": "unstable_dashboardWidgets_create",
     "key": "POST /api/public/unstable/dashboard-widgets",
     "resource": "unstable-dashboard-widgets",
@@ -907,7 +1027,7 @@
   },
   {
     "operationId": "unstable_topics_get",
-    "key": "GET /api/public/unstable/topics/{topicId}",
+    "key": "GET /api/public/unstable/topics/{topicStableId}",
     "resource": "unstable-topics",
     "action": "get"
   },
@@ -918,9 +1038,9 @@
     "action": "get"
   },
   {
-    "operationId": "unstable_topics_getRule",
-    "key": "GET /api/public/unstable/topic-rules/{ruleId}",
-    "resource": "unstable-topic-rules",
+    "operationId": "unstable_topics_getMap",
+    "key": "GET /api/public/unstable/topic-maps/{mapId}",
+    "resource": "unstable-topic-maps",
     "action": "get"
   },
   {
@@ -942,9 +1062,9 @@
     "action": "list"
   },
   {
-    "operationId": "unstable_topics_listRules",
-    "key": "GET /api/public/unstable/topic-rules",
-    "resource": "unstable-topic-rules",
+    "operationId": "unstable_topics_listMaps",
+    "key": "GET /api/public/unstable/topic-maps",
+    "resource": "unstable-topic-maps",
     "action": "list"
   },
   {
