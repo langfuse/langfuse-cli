@@ -30,7 +30,7 @@ OpenAPI cannot describe database setup, generated IDs, cross-request bindings, c
 | 3.225.3 | 69 | 113 |
 | 4.10.0 | 70 | 114 |
 | 4.35.0 | 71 | 117 |
-| 4.93.0 | 80 | 134 |
+| 4.98.0 | 80 | 134 |
 
 Each source file is downloaded by immutable commit and verified against the SHA-256 in `catalog.json`. Tests are network-free after sync.
 
