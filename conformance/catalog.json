@@ -48,10 +48,10 @@
       "knownIssues": ["oas3.0-const-keyword"]
     },
     {
-      "version": "4.93.0",
-      "ref": "v4.93.0",
-      "commit": "f2d82f5f601d323d15169b092bcd84557c3f06a5",
-      "sha256": "f81fe4799106c2bb8846a1a5d50dd9a3dc8631c1b272fe98650e7ad03331430a",
+      "version": "4.98.0",
+      "ref": "v4.98.0",
+      "commit": "9daae4bb4893b22f439e56bfd6fcc8858b2c077c",
+      "sha256": "4bf3869a1501d07aa3ace1d8fe5d6b28fbf16115542305d6f16d09392a09155d",
       "knownIssues": ["oas3.0-const-keyword"]
     }
   ]
