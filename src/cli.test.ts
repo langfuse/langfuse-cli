@@ -1412,6 +1412,26 @@ describe("exit code taxonomy", () => {
     }
   });
 
+  test("timeouts while reading the response body carry exit code 4", async () => {
+    using server = Bun.serve({
+      port: 0,
+      fetch: () =>
+        new Response(
+          new ReadableStream({
+            start: (controller) => controller.enqueue(new TextEncoder().encode("{")),
+          }),
+          { headers: { "content-type": "application/json" } },
+        ),
+    });
+    const host = server.url.origin;
+    const error = await createApiClient({ host, timeoutMs: 200 })
+      .call(getOperation, { path: { promptName: "x" }, query: {}, headers: {}, cookies: {} })
+      .catch((error: unknown) => error);
+    expect(error).toBeInstanceOf(CliError);
+    expect((error as CliError).exitCode).toBe(4);
+    expect((error as CliError).message).toContain(`GET ${host}/api/public/v2/prompts/x failed`);
+  });
+
   test("unreadable body files carry the local-failure exit code", async () => {
     const operation: ApiOperation = {
       ...getOperation,
